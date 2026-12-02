@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8fafc">
+  <title>AramesBR — Teste de seleção de bitola</title>
+  <style>
+    :root { font-family: Arial, Helvetica, sans-serif; color: #202b37; background: #f4f6f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px 16px; }
+    .shell { max-width: 680px; margin: 0 auto; }
+    .brand { color: #d91418; font-weight: 800; font-size: 18px; letter-spacing: .02em; }
+    h1 { font-size: clamp(23px, 5vw, 30px); margin: 8px 0 4px; }
+    .subtitle { margin: 0; color: #647080; font-size: 14px; line-height: 1.5; }
+    .notice { margin: 20px 0; padding: 12px 14px; border: 1px solid #f2c3c4; border-radius: 12px; background: #fff5f5; color: #7e1c20; font-size: 13px; line-height: 1.5; }
+    .card { background: white; border: 1px solid #e2e7ec; border-radius: 16px; padding: clamp(18px, 5vw, 28px); box-shadow: 0 8px 24px #1422330a; }
+    .eyebrow { font-size: 12px; text-transform: uppercase; color: #718090; font-weight: 700; letter-spacing: .08em; }
+    .field-label { display: block; margin: 22px 0 12px; font-size: 15px; font-weight: 700; }
+    .required { color: #d91418; }
+    .choices { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 280px; gap: 12px; }
+    .bitola { min-height: 78px; padding: 12px 8px; border: 2px solid #dfe5eb; border-radius: 15px; background: #f9fbfc; color: #364352; font-size: clamp(17px, 4.5vw, 23px); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; cursor: pointer; touch-action: manipulation; transition: transform .12s, border-color .12s, background .12s, color .12s, box-shadow .12s; }
+    .bitola:hover { border-color: #e49a9c; background: #fffafa; }
+    .bitola:active { transform: scale(.97); }
+    .bitola:focus-visible { outline: 3px solid #f5b7b9; outline-offset: 3px; }
+    .bitola[aria-pressed="true"] { border-color: #d91418; background: #fff0f0; color: #9b1c1f; box-shadow: inset 0 0 0 1px #d91418; }
+    .selection { min-height: 55px; display: flex; align-items: center; gap: 10px; margin-top: 20px; padding: 12px 14px; border-radius: 12px; background: #f5f7f9; color: #536170; font-size: 14px; }
+    .selection strong { color: #202b37; font-size: 17px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .selection.has-choice { background: #fff5f5; border: 1px solid #f1d1d2; }
+    .tip { color: #738090; font-size: 12px; line-height: 1.5; margin: 14px 1px 0; }
+    .footer { margin-top: 18px; text-align: center; color: #85909c; font-size: 12px; }
+    @media (max-width: 420px) { body { padding: 18px 12px; } .choices { gap: 9px; } .bitola { min-height: 68px; border-radius: 13px; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand">AramesBR</div>
+    <h1>Teste da seleção de bitola</h1>
+    <p class="subtitle">Prévia independente para experimentar os botões no celular ou computador.</p>
+    <div class="notice"><strong>Ambiente de teste:</strong> os dados são fictícios. Nada é salvo nem enviado ao estoque oficial.</div>
+    <section class="card" aria-labelledby="field-title">
+      <div class="eyebrow">Lançamento fictício · Estribo</div>
+      <label class="field-label" id="field-title">Bitola <span class="required">*</span></label>
+      <div class="choices" role="group" aria-label="Escolha a bitola">
+        <button class="bitola" id="cycle-bitola" type="button" aria-label="Bitola: toque para mudar" aria-describedby="cycle-help">Selecionar bitola</button>
+      </div>
+      <div class="selection" id="selection" role="status" aria-live="polite">
+        Bitola selecionada: <strong id="selected-value">Toque no botão</strong>
+      </div>
+      <p class="tip" id="cycle-help">Toque no botão para mudar: 3.8 → 4.2 → 5.0 → 6.0 mm. Depois de 6.0 mm, volta para 3.8 mm.</p>
+    </section>
+    <div class="footer">Prévia de interface · sem conexão com Firebase</div>
+  </main>
+  <script>
+    const bitolas = ['3.8 mm', '4.2 mm', '5.0 mm', '6.0 mm'];
+    const button = document.getElementById('cycle-bitola');
+    const output = document.getElementById('selected-value');
+    const selection = document.getElementById('selection');
+    let selected = -1;
+    button.addEventListener('click', () => {
+      selected = (selected + 1) % bitolas.length;
+      const value = bitolas[selected];
+      button.textContent = value;
+      button.setAttribute('aria-label', `Bitola ${value}. Toque para mudar`);
+      button.setAttribute('aria-pressed', 'true');
+      output.textContent = value;
+      selection.classList.add('has-choice');
+    });
+  </script>
+</body>
+</html>
